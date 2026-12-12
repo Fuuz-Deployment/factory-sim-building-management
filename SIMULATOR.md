@@ -35,7 +35,7 @@ half-implementation. It can be added later as a third server on the same tags if
 
 ```
 cd sims
-docker compose -p plant-sims -f apps/bms-building/docker-compose.yml up -d --build    # this app alone
+docker compose up -d --build            # from source, on the plant-floor network
 docker compose up -d --build                                                          # every app
 ```
 

@@ -10,7 +10,7 @@ const { AttributeIds, StatusCodes, DataType } = opcua;
 const readUa = (s, rel) => s.read({ nodeId: `${ROOT}/${rel}`, attributeId: AttributeIds.Value });
 
 test('presets: every point has a unique Modbus address and an OPC UA path, and the README point map lists them all', async () => {
-  const readme = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const readme = fs.readFileSync(new URL('../SIMULATOR.md', import.meta.url), 'utf8');
   for (const id of ['acme-columbus-b1', 'acme-columbus-b1-july', 'acme-columbus-b1-january']) {
     const p = JSON.parse(fs.readFileSync(new URL(`../presets/${id}.json`, import.meta.url), 'utf8'));
     const seen = new Set(), paths = new Set();

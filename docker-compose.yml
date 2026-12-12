@@ -1,6 +1,5 @@
 # ACME Columbus, Building 1: a building automation controller on Modbus TCP and OPC UA.
-# Runs alone:      docker compose -p plant-sims -f apps/bms-building/docker-compose.yml up -d --build   (from sims/)
-# or with every app: docker compose up -d --build                                                    (from sims/)
+# Runs alone:      docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #
 # On the plant-floor network: Modbus TCP 172.30.0.111:502 (unit 1, any unit id answered by default) and
 # opc.tcp://172.30.0.111:4840/UA/BMS (None, anonymous).
@@ -8,11 +7,11 @@
 
 services:
   bms-building:
-    build: { context: ../.., dockerfile: apps/bms-building/Dockerfile }
-    image: plant-sim/bms-building:0.1.0
+    build: .
+    image: plant-sim-bms-building:dev
     hostname: acme-cmh-b1-bas01
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ${BMS_BUILDING_PRESET:-acme-columbus-b1}
       DEVICE_NAME: ${BMS_BUILDING_DEVICE_NAME:-}

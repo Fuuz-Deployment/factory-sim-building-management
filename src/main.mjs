@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { startSim } from '@plant-sim/sim-core';
+import { startSim } from '@fuuz-sims/sdk';
 import { startServer as startModbus } from './modbus/server.mjs';
 import { startOpcua } from './opcua/server.mjs';
 import { BuildingModel, SETTINGS_DEFAULTS } from './building.mjs';
