@@ -12,5 +12,21 @@
   "needs": [],
   "bundles": [
     "facilities"
-  ]
+  ],
+  "env": {
+    "PRESET": "acme-columbus-b1",
+    "PROTOCOL_PORT": "5611",
+    "OPCUA_PORT": "4911",
+    "ADVERTISE_HOST": "localhost",
+    "ADVERTISE_PORT": "5611",
+    "ADVERTISE_OPCUA_PORT": "4911"
+  },
+  "fuuz": {
+    "package": "Plant Sim Building Management",
+    "packageVersion": "1.0.2",
+    "dashboardRoute": "/simsBms/plantSimBuildingManagementDashboard",
+    "devices": [
+      "simsBmsModbus=host.docker.internal:5611"
+    ]
+  }
 }

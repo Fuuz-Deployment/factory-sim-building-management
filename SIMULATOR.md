@@ -33,24 +33,27 @@ half-implementation. It can be added later as a third server on the same tags if
 
 ## Run it
 
-```
-cd sims
-docker compose up -d --build            # from source, on the plant-floor network
-docker compose up -d --build                                                          # every app
-```
+The fuuz-sim app runs it with the environment in [install/sim.json](install/sim.json):
 
-| | plant-floor network | from this PC |
+| | from this PC | from the Fuuz gateway (in Docker) |
 |---|---|---|
-| Modbus TCP | `172.30.0.111:502`, unit 1 (any unit id answered by default) | `localhost:5611` |
-| OPC UA | `opc.tcp://172.30.0.111:4840/UA/BMS` (None, anonymous) | `opc.tcp://localhost:4911/UA/BMS` |
-| Config UI + API | — | http://localhost:7111 |
+| Modbus TCP | `localhost:5611`, unit 1 (any unit id answered by default) | `host.docker.internal:5611` |
+| OPC UA | `opc.tcp://localhost:4911/UA/BMS` (None, anonymous) | `opc.tcp://host.docker.internal:4911/UA/BMS` |
+| Config UI + API | http://localhost:7111 | — |
 
-Without Docker: `npm start -w @plant-sim/bms-building` from `sims/` (Modbus on 502 needs `PROTOCOL_PORT=5611` or
-similar as a normal user; OPC UA on `OPCUA_PORT`, default 4840).
+From source (Node.js 22 or later), in the repo root:
 
-Compose variables: `BMS_BUILDING_PRESET`, `BMS_BUILDING_DEVICE_NAME`, `BMS_BUILDING_TIME_FACTOR`,
-`BMS_BUILDING_UI_PORT` (7111), `BMS_BUILDING_MODBUS_PORT` (5611), `BMS_BUILDING_OPCUA_PORT` (4911),
-`BMS_BUILDING_ADVERTISE_HOST`.
+```
+npm ci
+npm test
+PRESET=acme-columbus-b1 PROTOCOL_PORT=5611 OPCUA_PORT=4911 ADVERTISE_PORT=5611 ADVERTISE_OPCUA_PORT=4911 UI_PORT=7111 npm start
+```
+
+`npm start` runs `node src/main.mjs`. Without `PROTOCOL_PORT` and `OPCUA_PORT` it uses Modbus 502 (needs
+privileges on most systems) and OPC UA 4840. The environment it reads: `PROTOCOL_PORT`, `OPCUA_PORT`, `OPCUA_PATH`
+(default `/UA/BMS`), `OPCUA_ALT_HOSTS`, `OPCUA_ADVERTISED_ENDPOINTS`, `ADVERTISE_HOST` / `ADVERTISE_PORT` /
+`ADVERTISE_OPCUA_PORT` (what the Device page shows), `PKI_DIR`, plus the core's `PRESET`, `STATE_FILE`, `UI_PORT`,
+`DEVICE_NAME`, `SEED` and `TIME_FACTOR`.
 
 ## Presets
 
